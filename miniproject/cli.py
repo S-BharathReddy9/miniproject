@@ -1,9 +1,11 @@
 import sys
-from minigit import commands
+
+from miniproject import commands
+
 
 def main():
     if len(sys.argv) < 2:
-        print("usage: minigit <command>")
+        print("usage: miniproject <command>")
         return 1
     cmd = sys.argv[1]
     args = sys.argv[2:]
@@ -19,6 +21,7 @@ def main():
         print(f"unknown command: {cmd}")
         return 1
     return handlers[cmd](args)
+
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,16 +1,20 @@
 import os
 
-ROOT = ".minigit"
+ROOT = ".miniproject"
+
 
 def path(*parts):
     return os.path.join(ROOT, *parts)
 
+
 def exists():
     return os.path.isdir(ROOT)
+
 
 def head_ref():
     with open(path("HEAD")) as f:
         return f.read().strip()
+
 
 def current_commit():
     ref_path = path(head_ref())
@@ -18,6 +22,7 @@ def current_commit():
         return None
     with open(ref_path) as f:
         return f.read().strip()
+
 
 def update_ref(commit_hash):
     ref_path = path(head_ref())

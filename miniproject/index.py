@@ -1,6 +1,8 @@
 import json
 import os
-from minigit import repo
+
+from miniproject import repo
+
 
 def load():
     p = repo.path("index")
@@ -8,6 +10,7 @@ def load():
         return {}
     with open(p) as f:
         return json.load(f)
+
 
 def save(entries):
     with open(repo.path("index"), "w") as f:
